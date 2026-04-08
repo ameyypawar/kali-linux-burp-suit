@@ -33,7 +33,7 @@ def login():
         return jsonify({'message': 'Incorrect admin password'}), 220
     elif username in users:
         if users[username] == password:
-            return render_template('login_success.html', username=username), 200
+            return redirect(url_for('dashboard', username=username)), 200
         else:
             return jsonify({'message': 'Incorrect password. Please try again.'}), 406
     else:
